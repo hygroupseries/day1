@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion'
-import { AnimatedSection } from '@/components/ui/index.jsx'
+import { AnimatedSection, WeatherInfo, HistoryToday } from '@/components/ui/index.jsx'
+import { useHeroData } from '@/hooks'
 
 /**
  * 01 - 头像英雄区域
  */
 export const AvatarHero = () => {
+  const { weather, history } = useHeroData()
+
   return (
     <AnimatedSection className="section-spacing text-center bg-white">
       <div className="container">
@@ -32,10 +35,16 @@ export const AvatarHero = () => {
           <div className="text-lg sm:text-xl text-neutral-600 mb-6 space-y-1">
             <p>全栈开发工程师 / 设计系统专家 / 开源贡献者</p>
           </div>
-          <p className="text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto leading-relaxed mb-8">
             专注于现代 Web 开发，热爱设计系统和用户体验。擅长 React、TypeScript、TailwindCSS 等技术栈，
             致力于创造优雅、高效的数字产品。
           </p>
+
+          {/* 天气和历史信息 */}
+          <div className="flex flex-col items-center gap-4 mt-8">
+            <WeatherInfo weather={weather} />
+            <HistoryToday history={history} />
+          </div>
         </motion.div>
       </div>
     </AnimatedSection>

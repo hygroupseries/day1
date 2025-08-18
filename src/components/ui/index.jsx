@@ -126,3 +126,7 @@ export const Badge = ({ children, variant = 'default', className, ...props }) =>
     </span>
   )
 }
+
+// 导出新增组件
+export { WeatherInfo } from './WeatherInfo.jsx'
+export { HistoryToday } from './HistoryToday.jsx'
